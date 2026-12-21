@@ -115,7 +115,7 @@
 
   <!-- FONDO FIJO: CASA DE PIEDRA (imagenes/casa.jpg) -->
   <div class="house-bg-wrapper">
-    <img src="imagenes/casa.jpg" alt="Possessió de Ca'n Bussa, Mallorca" class="house-bg-img" decoding="async" />
+    <img src="imagenes/casa.jpg" alt="Possessió de Ca'n Bussa, Mallorca" class="house-bg-img" decoding="sync" />
   </div>
   <div class="house-overlay"></div>
 
@@ -250,10 +250,9 @@
     <div class="max-w-7xl mx-auto">
       <div class="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-12">
         <div class="lg:col-span-7 relative min-h-[300px]">
-          <img src="imagenes/finca.jpg"
-               onerror="this.onerror=null; this.src='imagenes/casa.jpg';"
+          <img src="imagenes/casa.jpg"
                alt="Ca'n Bussa Sa Finca"
-               loading="lazy"
+               decoding="sync"
                class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
           <span class="absolute bottom-4 left-4 glass px-4 py-1.5 rounded-full text-[10px] tracking-[0.25em] uppercase text-[#f3e5ab]">
@@ -400,8 +399,9 @@
       { image: "imagenes/botella-50cl.jpg", fallback: "imagenes/botella.jpg" },
       { image: "imagenes/lata-3l.jpg", fallback: "imagenes/botella.jpg" },
       { image: "imagenes/casa.jpg", fallback: "imagenes/casa.jpg" },
-      { image: "imagenes/oliveres.jpg", fallback: "imagenes/oliveres.jpg" },
-      { image: "imagenes/xisco.jpg", fallback: "imagenes/finca.jpg" }
+      { image: "imagenes/oliveres.jpg", fallback: "imagenes/casa.jpg" },
+      { image: "imagenes/collita.jpg", fallback: "imagenes/casa.jpg" },
+      { image: "imagenes/xisco.jpg", fallback: "imagenes/casa.jpg" }
     ];
 
     let cart = [];
@@ -419,7 +419,7 @@
               src="${p.image}"
               onerror="this.onerror=null; this.src='${p.fallback}';"
               alt="${p.name}"
-              loading="lazy"
+              decoding="sync"
               class="w-full h-full object-cover object-center"
             />
             <span class="absolute top-4 left-4 glass px-3 py-1 rounded-full text-[10px] tracking-[0.2em] uppercase text-[#d4af37]">
