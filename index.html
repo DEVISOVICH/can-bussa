@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA’N BUSSA | Oli d’Oliva Verge Extra · Oli de Mallorca</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --stone-dark: #0e0d0a;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--stone-dark);
+      color: #f8f5ee;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Cinzel', serif; }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+
+    /* Fondo fijo optimizado sin animaciones pesadas ni lag */
+    .house-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #14120e;
+      transform: translateZ(0);
+    }
+    .house-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 18% 72%;
+      transform-origin: 20% 72%;
+      transform: scale(1.48);
+      filter: contrast(1.05) saturate(1.06) brightness(0.84);
+    }
+    @media (max-width: 768px) {
+      .house-bg-img {
+        object-position: 20% 72%;
+        transform-origin: 20% 72%;
+        transform: scale(1.52);
+      }
+    }
+
+    .house-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 25% 65%, rgba(14, 13, 10, 0.14) 0%, rgba(14, 13, 10, 0.62) 70%, rgba(14, 13, 10, 0.88) 100%),
+        linear-gradient(180deg, rgba(14, 13, 10, 0.56) 0%, rgba(14, 13, 10, 0.2) 38%, rgba(14, 13, 10, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    /* Superficies translúcidas ligeras (sin blur excesivo para ir a 60fps) */
+    .glass {
+      background: rgba(16, 14, 10, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+    }
+
+    .glass-card {
+      background: rgba(16, 14, 10, 0.84);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f7e9b5 0%, #d4af37 45%, #a88320 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c65c 0%, #c89d2b 100%);
+      color: #14110b;
+      font-weight: 700;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .text-shadow-hero {
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FONDO FIJO: CASA DE PIEDRA (imagenes/casa.jpg) -->
+  <div class="house-bg-wrapper">
+    <img src="imagenes/casa.jpg" alt="Possessió de Ca'n Bussa, Mallorca" class="house-bg-img" decoding="async" />
+  </div>
+  <div class="house-overlay"></div>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+      <nav class="glass rounded-2xl px-5 py-3 flex items-center justify-between shadow-xl">
+        <a href="#inici" class="flex items-center gap-3">
+          <svg class="w-9 h-9 text-[#d4af37] shrink-0" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 48 C24 38, 38 24, 52 14" stroke-linecap="round" />
+            <ellipse cx="26" cy="30" rx="8" ry="3.5" transform="rotate(-35 26 30)" fill="currentColor" fill-opacity="0.2" />
+            <ellipse cx="38" cy="20" rx="8" ry="3.5" transform="rotate(-25 38 20)" fill="currentColor" fill-opacity="0.2" />
+            <ellipse cx="36" cy="38" rx="8" ry="3.5" transform="rotate(20 36 38)" fill="currentColor" fill-opacity="0.2" />
+            <ellipse cx="24" cy="44" rx="7" ry="3" transform="rotate(35 24 44)" fill="currentColor" fill-opacity="0.2" />
+          </svg>
+          <div>
+            <span class="font-display text-lg sm:text-xl tracking-[0.18em] font-semibold gold-gradient-text block leading-none">CA’N BUSSA</span>
+            <span class="text-[9px] tracking-[0.28em] text-[#e7dcc0]/80 uppercase">Oli de Mallorca</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 text-xs tracking-[0.2em] uppercase text-[#f3ead5]/90">
+          <a href="#inici" class="hover:text-[#d4af37] transition">Inici</a>
+          <a href="#finca" class="hover:text-[#d4af37] transition">Sa Finca</a>
+          <a href="#olis" class="hover:text-[#d4af37] transition">Es Nostros Olis</a>
+          <a href="#tast" class="hover:text-[#d4af37] transition">Notes de Tast</a>
+        </div>
+
+        <button onclick="toggleCart()" class="relative glass rounded-xl px-4 py-2 text-xs tracking-[0.18em] uppercase hover:border-[#d4af37] transition flex items-center gap-2">
+          <span>Sa Cistella</span>
+          <span id="cart-count" class="bg-[#d4af37] text-[#14110b] font-bold rounded-full w-5 h-5 flex items-center justify-center text-[11px]">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA / INICI -->
+  <section id="inici" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 text-shadow-hero">
+        <div class="inline-flex flex-col items-start mb-5">
+          <svg class="w-40 sm:w-48 h-12 text-[#e8cf79]" viewBox="0 0 220 60" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M20 46 Q 110 28 200 16" stroke-linecap="round" />
+            <ellipse cx="68" cy="27" rx="14" ry="5.5" transform="rotate(-24 68 27)" fill="currentColor" fill-opacity="0.18" />
+            <ellipse cx="106" cy="21" rx="15" ry="5.5" transform="rotate(-18 106 21)" fill="currentColor" fill-opacity="0.18" />
+            <ellipse cx="148" cy="15" rx="13" ry="5" transform="rotate(-12 148 15)" fill="currentColor" fill-opacity="0.18" />
+            <ellipse cx="88" cy="40" rx="13" ry="5" transform="rotate(24 88 40)" fill="currentColor" fill-opacity="0.18" />
+            <ellipse cx="128" cy="36" rx="14" ry="5" transform="rotate(18 128 36)" fill="currentColor" fill-opacity="0.18" />
+            <ellipse cx="166" cy="30" rx="11" ry="4.5" transform="rotate(14 166 30)" fill="currentColor" fill-opacity="0.18" />
+          </svg>
+          <h1 class="font-display text-5xl sm:text-7xl font-bold tracking-[0.14em] gold-gradient-text leading-none">
+            CA’N BUSSA
+          </h1>
+          <div class="w-full flex items-center gap-3 mt-3">
+            <span class="h-[1px] flex-1 bg-[#d4af37]/70"></span>
+            <span class="text-[11px] sm:text-xs tracking-[0.34em] uppercase text-[#f7eed7]">Oli d’Oliva Verge Extra</span>
+            <span class="h-[1px] flex-1 bg-[#d4af37]/70"></span>
+          </div>
+          <div class="mt-3 flex items-center gap-2 text-[#f7e9b5]">
+            <span class="font-display text-2xl font-bold tracking-tight border border-[#d4af37]/60 rounded-full px-3 py-0.5 bg-black/50">d’O</span>
+            <span class="text-[10px] tracking-[0.26em] uppercase text-[#e8dec4]">Oli de Mallorca · D.O.P.</span>
+          </div>
+        </div>
+
+        <p class="font-editorial italic text-2xl sm:text-4xl text-[#fdf8eb] mt-2 mb-6">
+          «Es sabor de sa nostra terra»
+        </p>
+        <p class="text-sm sm:text-base text-[#efe6d0]/95 max-w-xl leading-relaxed mb-8">
+          Premsat en fred directe de ses nostres oliveres a Mallorca. Tres formats pensats per a cada moment: botella petita de 25 cl, botella mediana de 50 cl i llauna gran de 3 L per tenir rebost tot l’any.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#olis" class="btn-gold px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.22em]">
+            Veure els 3 Formats
+          </a>
+          <a href="#finca" class="glass px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.22em] hover:border-[#d4af37] transition">
+            Descobrir Sa Finca
+          </a>
+        </div>
+      </div>
+
+      <!-- PANEL FUTURISTA DE TELEMETRÍA -->
+      <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="glass rounded-3xl p-6 w-full max-w-sm shadow-xl">
+          <div class="flex items-center justify-between border-b border-[#d4af37]/20 pb-3 mb-5">
+            <span class="text-[10px] tracking-[0.28em] uppercase text-[#d4af37]">Telemetria de Collita</span>
+            <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> En estoc
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-black/45 border border-white/10 rounded-2xl p-4">
+              <div class="text-[10px] uppercase tracking-widest text-[#e6dac0]/70">Acidesa Lliure</div>
+              <div class="font-display text-2xl gold-gradient-text mt-1">0,14°</div>
+            </div>
+            <div class="bg-black/45 border border-white/10 rounded-2xl p-4">
+              <div class="text-[10px] uppercase tracking-widest text-[#e6dac0]/70">Extracció Fred</div>
+              <div class="font-display text-2xl gold-gradient-text mt-1">&lt; 21°C</div>
+            </div>
+            <div class="bg-black/45 border border-white/10 rounded-2xl p-4">
+              <div class="text-[10px] uppercase tracking-widest text-[#e6dac0]/70">Formats</div>
+              <div class="font-display text-lg text-[#fdf8eb] mt-1">25cl · 50cl · 3L</div>
+            </div>
+            <div class="bg-black/45 border border-white/10 rounded-2xl p-4">
+              <div class="text-[10px] uppercase tracking-widest text-[#e6dac0]/70">Puresa</div>
+              <div class="font-display text-lg text-[#fdf8eb] mt-1">100% Natural</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN SA FINCA -->
+  <section id="finca" class="py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-12">
+        <div class="lg:col-span-7 relative min-h-[300px]">
+          <img src="imagenes/finca.jpg"
+               onerror="this.onerror=null; this.src='imagenes/casa.jpg';"
+               alt="Ca'n Bussa Sa Finca"
+               loading="lazy"
+               class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <span class="absolute bottom-4 left-4 glass px-4 py-1.5 rounded-full text-[10px] tracking-[0.25em] uppercase text-[#f3e5ab]">
+            100% Mallorquí · Sa Qualitat Artesanal
+          </span>
+        </div>
+        <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center">
+          <span class="text-[11px] tracking-[0.3em] uppercase text-[#d4af37] mb-3">Sa Nostra Història</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold gold-gradient-text mb-5">
+            De sa pedra a sa teva taula
+          </h2>
+          <p class="text-sm text-[#efe6d0]/90 leading-relaxed mb-6">
+            A <strong>Ca’n Bussa</strong> cultivam ses oliveres amb es respecte de sempre i una cura mil·limètrica. Recollim s'oliva al seu punt exacte de maduració per obtenir un suc verd-daurat amb personalitat pròpia.
+          </p>
+          <ul class="space-y-3 text-sm text-[#f7eed7]">
+            <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#d4af37]"></span> Collita primerenca feta a mà</li>
+            <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#d4af37]"></span> Mòlta ràpida el mateix dia</li>
+            <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#d4af37]"></span> Vidre fosc i llauna opaca per protegir s'aroma</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN ES NOSTROS OLIS (1 FOTO POR PRODUCTO) -->
+  <section id="olis" class="py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14 text-shadow-hero">
+        <span class="text-[11px] tracking-[0.35em] uppercase text-[#d4af37]">Botiga Online</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-semibold gold-gradient-text mt-2">Es Nostros Olis</h2>
+        <p class="text-sm text-[#f2e9d4]/90 mt-3 max-w-xl mx-auto">
+          Tres formats pensats per a cada casa: botella petita de 25 cl, botella mediana de 50 cl i llauna gran de 3 L. Enviament gratuït a partir de 50 €.
+        </p>
+      </div>
+
+      <!-- 3 tarjetas verticales equilibradas, cada una con su propia foto -->
+      <div class="grid md:grid-cols-3 gap-7" id="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN NOTES DE TAST -->
+  <section id="tast" class="py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-3xl p-7">
+        <span class="text-[10px] tracking-[0.28em] uppercase text-[#d4af37]">Aroma</span>
+        <h3 class="font-display text-xl text-[#fdf8eb] mt-2 mb-2">Afruitat Verd</h3>
+        <p class="text-sm text-[#e9dec5]/85">Notes fresques de tomàtiga verda, herba tallada i un toc subtil d'ametlla mallorquina.</p>
+      </div>
+      <div class="glass-card rounded-3xl p-7">
+        <span class="text-[10px] tracking-[0.28em] uppercase text-[#d4af37]">Sabor</span>
+        <h3 class="font-display text-xl text-[#fdf8eb] mt-2 mb-2">Equilibri Perfecte</h3>
+        <p class="text-sm text-[#e9dec5]/85">Entrada suau i dolça que dona pas a un amarg elegant i un picant final persistent.</p>
+      </div>
+      <div class="glass-card rounded-3xl p-7">
+        <span class="text-[10px] tracking-[0.28em] uppercase text-[#d4af37]">Maridatge</span>
+        <h3 class="font-display text-xl text-[#fdf8eb] mt-2 mb-2">Pa amb Oli &amp; Trempó</h3>
+        <p class="text-sm text-[#e9dec5]/85">Irresistible en cru sobre pa moreno, tomàtiga de ramellet, peix al forn i amanides d'estiu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 px-4 border-t border-[#d4af37]/20 glass mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#e5d9bc]/80">
+      <div class="font-display tracking-[0.22em] gold-gradient-text font-semibold">CA’N BUSSA · OLI DE MALLORCA</div>
+      <div>© 2026 Ca’n Bussa. Tots els drets reservats.</div>
+    </div>
+  </footer>
+
+  <!-- CARRITO DESPLEGABLE (SA CISTELLA) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="toggleCart()"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md glass border-l border-[#d4af37]/30 p-6 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#d4af37]/20 pb-4">
+        <h3 class="font-display text-2xl gold-gradient-text">Sa Cistella</h3>
+        <button onclick="toggleCart()" class="text-[#e7dcc0] hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="my-4">
+        <div class="flex justify-between text-xs text-[#e7dcc0] mb-1.5">
+          <span id="shipping-text">Afegeix 50 € per tenir enviament gratuït</span>
+          <span id="shipping-percent">0%</span>
+        </div>
+        <div class="w-full h-2 bg-black/50 rounded-full overflow-hidden border border-[#d4af37]/20">
+          <div id="shipping-bar" class="h-full bg-gradient-to-r from-[#b89226] to-[#f3e5ab] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+
+      <div class="border-t border-[#d4af37]/20 pt-4 mt-4 space-y-3">
+        <div class="flex justify-between text-lg font-semibold">
+          <span>Total</span>
+          <span id="cart-total" class="gold-gradient-text">0,00 €</span>
+        </div>
+        <button onclick="checkout()" class="btn-gold w-full py-3.5 rounded-xl text-xs uppercase tracking-[0.22em]">
+          Confirmar Comanda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        image: "imagenes/botella-25cl.jpg",
+        fallback: "imagenes/botella.jpg",
+        name: "Botella Petita 25 cl",
+        container: "Vidre fosc · Format taula",
+        desc: "Ideal per a pa amb oli a taula, degustació o regal gourmet amb l'etiqueta original d’O Oli de Mallorca.",
+        price: 14.50,
+        tag: "Detall & Taula"
+      },
+      {
+        id: 2,
+        image: "imagenes/botella-50cl.jpg",
+        fallback: "imagenes/botella.jpg",
+        name: "Botella Mitjana 50 cl",
+        container: "Vidre fosc · Ús diari",
+        desc: "El format més equilibrat per cuinar, amanir i tenir sempre a punt a la cuina de casa.",
+        price: 19.20,
+        tag: "Més demanat"
+      },
+      {
+        id: 3,
+        image: "imagenes/lata-3l.jpg",
+        fallback: "imagenes/botella.jpg",
+        name: "Llauna Gran 3 L",
+        container: "Llauna opaca · Rebost familiar",
+        desc: "Màxima protecció contra la llum i millor preu per litre per omplir les teves botelles durant tot l'any.",
+        price: 79.20,
+        tag: "Enviament gratis"
+      }
+    ];
+
+    let cart = [];
+
+    function formatEur(val) {
+      return val.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = products.map(p => `
+        <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative h-72 bg-black/40 overflow-hidden">
+            <img
+              src="${p.image}"
+              onerror="this.onerror=null; this.src='${p.fallback}';"
+              alt="${p.name}"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+            <span class="absolute top-4 left-4 glass px-3 py-1 rounded-full text-[10px] tracking-[0.2em] uppercase text-[#d4af37]">
+              ${p.tag}
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-xs text-[#d6c9aa]/80 block mb-1">${p.container}</span>
+              <h3 class="font-display text-2xl text-[#fdf8eb]">${p.name}</h3>
+              <p class="text-sm text-[#e6dac0]/85 leading-relaxed mt-2">${p.desc}</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="font-display text-3xl gold-gradient-text">${formatEur(p.price)}</span>
+              <button onclick="addToCart(${p.id})" class="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider">
+                Afegir
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty++;
+      } else {
+        const prod = products.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, i) => acc + i.qty, 0);
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = formatEur(total);
+
+      const pct = Math.min(100, Math.round((total / 50) * 100));
+      document.getElementById('shipping-bar').style.width = pct + '%';
+      document.getElementById('shipping-percent').textContent = pct + '%';
+      document.getElementById('shipping-text').textContent =
+        total >= 50
+          ? 'Enhorabona! Tens enviament gratuït'
+          : `Falten ${formatEur(50 - total)} per enviament gratuït`;
+
+      const itemsEl = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p class="text-sm text-[#e6dac0]/60 text-center py-10">Sa cistella està buida.</p>';
+        return;
+      }
+      itemsEl.innerHTML = cart.map(i => `
+        <div class="bg-black/45 border border-[#d4af37]/20 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-display text-sm text-[#fdf8eb]">${i.name}</div>
+            <div class="text-xs text-[#d4af37] mt-0.5">${formatEur(i.price * i.qty)}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${i.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20">-</button>
+            <span class="text-sm w-5 text-center">${i.qty}</span>
+            <button onclick="changeQty(${i.id}, 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      alert("Gràcies per la teva comanda a Ca’n Bussa! Ens posarem en contacte amb tu per confirmar l'enviament.");
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
