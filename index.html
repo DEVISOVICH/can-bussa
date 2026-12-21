@@ -131,8 +131,8 @@
 
         <div class="hidden md:flex items-center gap-8 text-xs tracking-[0.2em] uppercase text-[#f3ead5]/90">
           <a href="#inici" class="hover:text-[#d4af37] transition">Inici</a>
-          <a href="#finca" class="hover:text-[#d4af37] transition">Sa Finca</a>
           <a href="#olis" class="hover:text-[#d4af37] transition">Es Nostros Olis</a>
+          <a href="#finca" class="hover:text-[#d4af37] transition">Sa Finca</a>
           <a href="#tast" class="hover:text-[#d4af37] transition">Notes de Tast</a>
         </div>
 
@@ -221,7 +221,23 @@
     </div>
   </section>
 
-  <!-- SECCIÓN SA FINCA -->
+  <!-- SECCIÓN ES NOSTROS OLIS (1 FOTO POR PRODUCTO) -->
+  <section id="olis" class="py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14 text-shadow-hero">
+        <span class="text-[11px] tracking-[0.35em] uppercase text-[#d4af37]">Botiga Online</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-semibold gold-gradient-text mt-2">Es Nostros Olis</h2>
+        <p class="text-sm text-[#f2e9d4]/90 mt-3 max-w-xl mx-auto">
+          Tres formats pensats per a cada casa: botella petita de 25 cl, botella mediana de 50 cl i llauna gran de 3 L. Enviament gratuït a partir de 50 €.
+        </p>
+      </div>
+
+      <!-- 3 tarjetas verticales equilibradas, cada una con su propia foto -->
+      <div class="grid md:grid-cols-3 gap-7" id="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN SA FINCA (AHORA DEBAJO DE LOS PRODUCTOS) -->
   <section id="finca" class="py-20 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto">
       <div class="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-12">
@@ -251,22 +267,6 @@
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- SECCIÓN ES NOSTROS OLIS (1 FOTO POR PRODUCTO) -->
-  <section id="olis" class="py-20 px-4 sm:px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-14 text-shadow-hero">
-        <span class="text-[11px] tracking-[0.35em] uppercase text-[#d4af37]">Botiga Online</span>
-        <h2 class="font-display text-4xl sm:text-5xl font-semibold gold-gradient-text mt-2">Es Nostros Olis</h2>
-        <p class="text-sm text-[#f2e9d4]/90 mt-3 max-w-xl mx-auto">
-          Tres formats pensats per a cada casa: botella petita de 25 cl, botella mediana de 50 cl i llauna gran de 3 L. Enviament gratuït a partir de 50 €.
-        </p>
-      </div>
-
-      <!-- 3 tarjetas verticales equilibradas, cada una con su propia foto -->
-      <div class="grid md:grid-cols-3 gap-7" id="product-grid"></div>
     </div>
   </section>
 
@@ -341,17 +341,17 @@
         name: "Botella Petita 25 cl",
         container: "Vidre fosc · Format taula",
         desc: "Ideal per a pa amb oli a taula, degustació o regal gourmet amb l'etiqueta original d’O Oli de Mallorca.",
-        price: 14.50,
+        price: 12.50,
         tag: "Detall & Taula"
       },
       {
         id: 2,
         image: "imagenes/botella-50cl.jpg",
         fallback: "imagenes/botella.jpg",
-        name: "Botella Mitjana 50 cl",
+        name: "Botella Mediana 50 cl",
         container: "Vidre fosc · Ús diari",
         desc: "El format més equilibrat per cuinar, amanir i tenir sempre a punt a la cuina de casa.",
-        price: 19.20,
+        price: 21.00,
         tag: "Més demanat"
       },
       {
@@ -361,7 +361,7 @@
         name: "Llauna Gran 3 L",
         container: "Llauna opaca · Rebost familiar",
         desc: "Màxima protecció contra la llum i millor preu per litre per omplir les teves botelles durant tot l'any.",
-        price: 79.20,
+        price: 54.00,
         tag: "Enviament gratis"
       }
     ];
