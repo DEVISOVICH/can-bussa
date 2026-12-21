@@ -185,7 +185,7 @@
           «Es sabor de sa nostra terra»
         </p>
         <p class="text-sm sm:text-base text-[#efe6d0]/95 max-w-xl leading-relaxed mb-8">
-          Premsat en fred directe de ses nostres oliveres a Mallorca. Tres formats pensats per a cada moment: botella petita de 25 cl, botella mediana de 50 cl i llauna gran de 3 L per tenir rebost tot l’any.
+          Premsat en fred directe de ses nostres oliveres a Mallorca. Tres formats pensats per a cada moment: botella petita de 25 cl, botella mitjana de 50 cl i llauna gran de 3 L per tenir rebost tot l’any.
         </p>
 
         <div class="flex flex-wrap gap-4">
@@ -204,13 +204,13 @@
           <div class="flex items-center justify-between border-b border-[#d4af37]/20 pb-3 mb-5">
             <span class="text-[10px] tracking-[0.28em] uppercase text-[#d4af37]">Telemetria de Collita</span>
             <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-emerald-300">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> En estoc
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> En stock
             </span>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div class="bg-black/45 border border-white/10 rounded-2xl p-4">
               <div class="text-[10px] uppercase tracking-widest text-[#e6dac0]/70">Acidesa Lliure</div>
-              <div class="font-display text-2xl gold-gradient-text mt-1">0,4°</div>
+              <div class="font-display text-2xl gold-gradient-text mt-1">0,2°</div>
             </div>
             <div class="bg-black/45 border border-white/10 rounded-2xl p-4">
               <div class="text-[10px] uppercase tracking-widest text-[#e6dac0]/70">Extracció Fred</div>
@@ -237,7 +237,7 @@
         <span class="text-[11px] tracking-[0.35em] uppercase text-[#d4af37]">Botiga Online</span>
         <h2 class="font-display text-4xl sm:text-5xl font-semibold gold-gradient-text mt-2">Es Nostros Olis</h2>
         <p class="text-sm text-[#f2e9d4]/90 mt-3 max-w-xl mx-auto">
-          Tres formats pensats per a cada casa: botella petita de 25 cl, botella mediana de 50 cl i llauna gran de 3 L. Enviament gratuït a partir de 50 €.
+          Tres formats pensats per a cada casa: botella petita de 25 cl, botella mitjana de 50 cl i llauna gran de 3 L. Enviament gratuït a partir de 50 €.
         </p>
       </div>
 
@@ -376,7 +376,7 @@
         id: 2,
         image: "imagenes/botella-50cl.jpg",
         fallback: "imagenes/botella.jpg",
-        name: "Botella Mediana 50 cl",
+        name: "Botella Mitjana 50 cl",
         container: "Vidre fosc · Ús diari",
         desc: "El format més equilibrat per cuinar, amanir i tenir sempre a punt a la cuina de casa.",
         price: 21.00,
@@ -395,13 +395,13 @@
     ];
 
     const galleryItems = [
-      { image: "imagenes/botella-25cl.jpg", fallback: "imagenes/botella.jpg" },
-      { image: "imagenes/botella-50cl.jpg", fallback: "imagenes/botella.jpg" },
-      { image: "imagenes/lata-3l.jpg", fallback: "imagenes/botella.jpg" },
-      { image: "imagenes/casa.jpg", fallback: "imagenes/casa.jpg" },
-      { image: "imagenes/oliveres.jpg", fallback: "imagenes/casa.jpg" },
-      { image: "imagenes/collita.jpg", fallback: "imagenes/casa.jpg" },
-      { image: "imagenes/xisco.jpg", fallback: "imagenes/casa.jpg" }
+      "imagenes/botella-25cl.jpg",
+      "imagenes/botella-50cl.jpg",
+      "imagenes/lata-3l.jpg",
+      "imagenes/casa.jpg",
+      "imagenes/oliveres.jpg",
+      "imagenes/collita.jpg",
+      "imagenes/xisco.jpg"
     ];
 
     let cart = [];
@@ -447,15 +447,14 @@
 
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
-      grid.innerHTML = galleryItems.map((item, idx) => `
+      grid.innerHTML = galleryItems.map((src, idx) => `
         <button
           type="button"
           onclick="openLightbox(${idx})"
-          class="glass-card rounded-3xl overflow-hidden h-64 sm:h-72 bg-black/50 p-0"
+          class="glass-card rounded-3xl overflow-hidden h-64 sm:h-72 bg-black/60 p-0"
         >
           <img
-            src="${item.image}"
-            onerror="this.onerror=null; this.src='${item.fallback}';"
+            src="${src}"
             alt=""
             decoding="sync"
             class="gallery-photo"
@@ -465,11 +464,9 @@
     }
 
     function openLightbox(index) {
-      const item = galleryItems[index];
-      if (!item) return;
-      const img = document.getElementById('lightbox-img');
-      img.onerror = () => { img.onerror = null; img.src = item.fallback; };
-      img.src = item.image;
+      const src = galleryItems[index];
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox').classList.remove('hidden');
     }
 
