@@ -64,7 +64,6 @@
       pointer-events: none;
     }
 
-    /* Superficies translúcidas ligeras (sin blur excesivo para ir a 60fps) */
     .glass {
       background: rgba(16, 14, 10, 0.82);
       border: 1px solid rgba(212, 175, 55, 0.26);
@@ -79,6 +78,15 @@
     .glass-card:hover {
       transform: translateY(-3px);
       border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    .gallery-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      image-rendering: auto;
+      display: block;
     }
 
     .gold-gradient-text {
@@ -129,11 +137,12 @@
           </div>
         </a>
 
-        <div class="hidden md:flex items-center gap-8 text-xs tracking-[0.2em] uppercase text-[#f3ead5]/90">
+        <div class="hidden md:flex items-center gap-7 text-xs tracking-[0.2em] uppercase text-[#f3ead5]/90">
           <a href="#inici" class="hover:text-[#d4af37] transition">Inici</a>
           <a href="#olis" class="hover:text-[#d4af37] transition">Es Nostros Olis</a>
           <a href="#finca" class="hover:text-[#d4af37] transition">Sa Finca</a>
           <a href="#tast" class="hover:text-[#d4af37] transition">Notes de Tast</a>
+          <a href="#biblioteca" class="hover:text-[#d4af37] transition">Galeria</a>
         </div>
 
         <button onclick="toggleCart()" class="relative glass rounded-xl px-4 py-2 text-xs tracking-[0.18em] uppercase hover:border-[#d4af37] transition flex items-center gap-2">
@@ -183,8 +192,8 @@
           <a href="#olis" class="btn-gold px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.22em]">
             Veure els 3 Formats
           </a>
-          <a href="#finca" class="glass px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.22em] hover:border-[#d4af37] transition">
-            Descobrir Sa Finca
+          <a href="#biblioteca" class="glass px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.22em] hover:border-[#d4af37] transition">
+            Galeria
           </a>
         </div>
       </div>
@@ -232,12 +241,11 @@
         </p>
       </div>
 
-      <!-- 3 tarjetas verticales equilibradas, cada una con su propia foto -->
       <div class="grid md:grid-cols-3 gap-7" id="product-grid"></div>
     </div>
   </section>
 
-  <!-- SECCIÓN SA FINCA (AHORA DEBAJO DE LOS PRODUCTOS) -->
+  <!-- SECCIÓN SA FINCA (DEBAJO DE LOS PRODUCTOS) -->
   <section id="finca" class="py-20 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto">
       <div class="glass-card rounded-3xl overflow-hidden grid lg:grid-cols-12">
@@ -291,6 +299,19 @@
     </div>
   </section>
 
+  <!-- GALERÍA LIMPIA (SOLO FOTOS NÍTIDAS, SIN TÍTULOS NI DESCRIPCIONES) -->
+  <section id="biblioteca" class="py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-10 text-shadow-hero">
+        <p class="font-editorial italic text-3xl sm:text-4xl text-[#f3e5ab]">
+          «Mirades de sa possessió»
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="gallery-grid"></div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="py-10 px-4 border-t border-[#d4af37]/20 glass mt-12">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#e5d9bc]/80">
@@ -298,6 +319,14 @@
       <div>© 2026 Ca’n Bussa. Tots els drets reservats.</div>
     </div>
   </footer>
+
+  <!-- VISOR DE IMAGEN (LIGHTBOX) -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 p-4 flex items-center justify-center" onclick="closeLightbox()">
+    <div class="relative max-w-5xl w-full glass rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain mx-auto bg-black" decoding="sync" />
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 glass w-10 h-10 rounded-full text-xl text-white hover:border-[#d4af37]">&times;</button>
+    </div>
+  </div>
 
   <!-- CARRITO DESPLEGABLE (SA CISTELLA) -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
@@ -366,6 +395,15 @@
       }
     ];
 
+    const galleryItems = [
+      { image: "imagenes/botella-25cl.jpg", fallback: "imagenes/botella.jpg" },
+      { image: "imagenes/botella-50cl.jpg", fallback: "imagenes/botella.jpg" },
+      { image: "imagenes/lata-3l.jpg", fallback: "imagenes/botella.jpg" },
+      { image: "imagenes/casa.jpg", fallback: "imagenes/casa.jpg" },
+      { image: "imagenes/oliveres.jpg", fallback: "imagenes/casa.jpg" },
+      { image: "imagenes/xisco.jpg", fallback: "imagenes/finca.jpg" }
+    ];
+
     let cart = [];
 
     function formatEur(val) {
@@ -405,6 +443,38 @@
           </div>
         </article>
       `).join('');
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = galleryItems.map((item, idx) => `
+        <button
+          type="button"
+          onclick="openLightbox(${idx})"
+          class="glass-card rounded-3xl overflow-hidden h-64 sm:h-72 bg-black/50 p-0"
+        >
+          <img
+            src="${item.image}"
+            onerror="this.onerror=null; this.src='${item.fallback}';"
+            alt=""
+            decoding="sync"
+            class="gallery-photo"
+          />
+        </button>
+      `).join('');
+    }
+
+    function openLightbox(index) {
+      const item = galleryItems[index];
+      if (!item) return;
+      const img = document.getElementById('lightbox-img');
+      img.onerror = () => { img.onerror = null; img.src = item.fallback; };
+      img.src = item.image;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
     }
 
     function addToCart(id) {
@@ -476,6 +546,7 @@
     }
 
     renderProducts();
+    renderGallery();
     updateCartUI();
   </script>
 </body>
